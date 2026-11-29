@@ -43,7 +43,7 @@ object GameRuleLogic {
         return get4Connected(board, team).isNotEmpty()
     }
     
-    /** Prüft ob 4 Plätchen einer Farbe verbunden sind bei einem bestimmtes Plätchen.
+    /** Prüft ob 4 Plätchen einer Farbe verbunden sind bei einem bestimmten Plätchen.
      * @return true wenn 4 Plätchen verbunden sind, sonst false.
      */
     @JvmStatic
