@@ -5,10 +5,14 @@ import sc.api.plugins.Coordinates
 import sc.api.plugins.Direction
 import sc.api.plugins.IMove
 import sc.plugin2098.util.GameRuleLogic
+import sc.shared.IMoveMistake
 
 @XStreamAlias("move")
 /**
  * Spielzug: Das setzen eines Plätchens.
+ * Es wird die genaue Koordinate gebraucht, an die das Plätchen platziert werden soll.
+ * Wenn die angegebene Koordinate nicht direkt über einem anderem Plätchen
+ * und auf dem Spielfeld ist, wird ein [IMoveMistake] zurückgegeben.
  *
  * Für weitere Funktionen siehe [GameRuleLogic].
  */
