@@ -9,7 +9,7 @@ import sc.shared.MoveMistake
 import sc.plugin2098.Connect4MoveMistake
 import sc.api.plugins.Vector
 
-/** Regellogik und Hilfsfunktionen für das Piranhas-Spiel. */
+/** Regellogik und Hilfsfunktionen für das 4-Gewinnt-Spiel. */
 object GameRuleLogic {
     
     /** Prüft, ob ein Zug gültig ist.
@@ -43,7 +43,8 @@ object GameRuleLogic {
         return get4Connected(board, team).isNotEmpty()
     }
     
-    /** Prüft ob 4 Plätchen einer Farbe verbunden sind bei einem bestimmten Plätchen.
+    /** Prüft das Plätchen (wenn vorhanden) an der angegebenen Koordinate Teil einer 4-er Plätchen Verbindung ist.
+     * Wird genutzt beim setzen eines Spielzuges, um Rechenzeit zu sparen.
      * @return true wenn 4 Plätchen verbunden sind, sonst false.
      */
     @JvmStatic
@@ -63,9 +64,8 @@ object GameRuleLogic {
         Vector(-1, 1),  // Up-Left
     )
     
-    /** Prüft ob 4 Plätchen einer Farbe verbunden sind und gibt diese Zurück.
-     * Diese Version dieser Funktion ist deutlich effizienter, setzt aber vorraus, dass das als letze platzierte Pltächen bekannt ist.
-     * @return Liste mit 4 {@link Coordinates} der 4 gleichfarbige Plätchen die verbunden sind, sonst leere Liste.
+    /** Prüft das Plätchen (wenn vorhanden) an der angegebenen Koordinate Teil einer 4-er Plätchen Verbindung ist und gibt diese zurück.
+     * @return Liste mit 4 [Coordinates] der 4 gleichfarbige Plätchen die verbunden sind, sonst leere Liste.
      */
     @JvmStatic
     fun get4Connected(board: Board, team: Team, piece: Coordinates): List<Coordinates> {
@@ -104,7 +104,7 @@ object GameRuleLogic {
     }
     
     /** Prüft ob 4 Plätchen einer Farbe verbunden sind und gibt diese Zurück.
-     * @return Liste mit 4 {@link Coordinates} der 4 gleichfarbige Plätchen die verbunden sind, sonst leere Liste.
+     * @return Liste mit 4 [Coordinates] der 4 gleichfarbige Plätchen die verbunden sind, sonst leere Liste.
      */
     @JvmStatic
     fun get4Connected(board: Board, team: Team): List<Coordinates> {

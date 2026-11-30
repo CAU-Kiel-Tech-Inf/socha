@@ -10,9 +10,10 @@ import sc.shared.IMoveMistake
 @XStreamAlias("move")
 /**
  * Spielzug: Das setzen eines Plätchens.
+ *
  * Es wird die genaue Koordinate gebraucht, an die das Plätchen platziert werden soll.
  * Wenn die angegebene Koordinate nicht direkt über einem anderem Plätchen
- * und auf dem Spielfeld ist, wird ein [IMoveMistake] zurückgegeben.
+ * und auf dem Spielfeld ist, entsteht beim anwenden des Zuges ein [Connect4MoveMistake].
  *
  * Für weitere Funktionen siehe [GameRuleLogic].
  */
